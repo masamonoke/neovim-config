@@ -7,10 +7,6 @@ map.set("n", "<F6>", ":Telescope file_browser path=%:p:h select_buffer=true<CR>"
 map.set('n', 'zR', require('ufo').openAllFolds)
 map.set('n', 'zM', require('ufo').closeAllFolds)
 
-map.set("n", "<leader>.", function()
-  Snacks.scratch()
-end, { desc = "Toggle Scratch Buffer" })
-
 map.set("n", "=", [[<cmd>vertical resize +5<cr>]])   -- make the window biger vertically
 map.set("n", "-", [[<cmd>vertical resize -5<cr>]])   -- make the window smaller vertically
 map.set("n", "+", [[<cmd>horizontal resize +2<cr>]]) -- make the window bigger horizontally by pressing shift and =
@@ -76,3 +72,5 @@ vim.keymap.set('n', '<leader>cc', function()
     vim.wo.colorcolumn = ""
   end
 end, { desc = "Toggle Color Column", silent = true })
+
+map.set({'i', 'n'}, '<C-k>', vim.lsp.buf.signature_help, { desc = 'Trigger signature help' })

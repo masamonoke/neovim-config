@@ -32,7 +32,6 @@ vim.lsp.config('clangd', {
 		"--background-index",
 		"--suggest-missing-includes",
 		"-j=8",
-		"--inlay-hints=true",
 		"--pch-storage=memory"
 	},
 })

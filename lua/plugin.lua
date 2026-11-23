@@ -46,6 +46,17 @@ require('telescope').load_extension('fzf')
 require('telescope').load_extension('ui-select')
 
 require("noice").setup({
+	lsp = {
+		signature = {
+			enabled = false, -- disables auto popup of function signatures / arguments
+			auto_open = {
+				enabled = false,
+				trigger = false,
+				luasnip = false,
+				throttle = 50,
+			},
+		},
+	},
 	presets = {
 		bottom_search = true,       -- use a classic bottom cmdline for search
 		command_palette = true,     -- position the cmdline and popupmenu together
