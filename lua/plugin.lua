@@ -162,8 +162,10 @@ require("snacks").setup({
   --
 	scroll = {
 		enabled = true,
-		duration = 200,
-		easing = "linear",
+		animate = {
+				duration = { step = 5, total = 150 },
+				easing = "linear",
+			},
 	},
 	scratch = {
 		enabled = true
@@ -178,26 +180,26 @@ require('mini.notify').setup()
 
 require("todo-comments").setup {}
 
-local bufferline = require('bufferline')
-bufferline.setup({
-	options = {
-		separator_style = "slant",
-		buffer_close_icon = '󰅖',
-		modified_icon = '● ',
-		close_icon = ' ',
-		left_trunc_marker = ' ',
-		right_trunc_marker = ' ',
-		truncate_names = false,
-		color_icons = true,
-		hover = {
-			enabled = true,
-			delay = 200,
-			reveal = { 'close' }
-		},
-		diagnostics = "nvim_lsp",
-		always_show_bufferline = false
-	}
-})
+--local bufferline = require('bufferline')
+--bufferline.setup({
+--	options = {
+--		separator_style = "slant",
+--		buffer_close_icon = '󰅖',
+--		modified_icon = '● ',
+--		close_icon = ' ',
+--		left_trunc_marker = ' ',
+--		right_trunc_marker = ' ',
+--		truncate_names = false,
+--		color_icons = true,
+--		hover = {
+--			enabled = true,
+--			delay = 200,
+--			reveal = { 'close' }
+--		},
+--		diagnostics = "nvim_lsp",
+--		always_show_bufferline = false
+--	}
+--})
 
 require('nvim-cursorline').setup {
 	cursorword = {
@@ -247,6 +249,13 @@ require("lualine").setup({
       "encoding",
       "fileformat",
       "filetype",
+    },
+		lualine_c = {
+      { "filename", symbols = { modified = "" } },
+      {
+        function() return vim.bo.modified and "● Uncommited changes" or "" end,
+        color = { fg = "#00ff5f", gui = "bold" },
+      },
     },
   },
 })
@@ -307,3 +316,32 @@ require("nvim-surround").setup()
 require("diffbandit").setup()
 
 require("which-key").setup()
+
+require("asm").setup({ key = "<leader>A"})
+
+require("aerial").setup()
+
+require("jupynium").setup({
+  python_host = "python3",
+  default_notebook_URL = "localhost:8888/nbclassic",
+  auto_download_chromedriver = true,
+  use_default_keybindings = true,
+})
+
+require('smart-paste').setup()
+
+require('smear_cursor').setup({
+	smear_to_cmd = false
+})
+
+require('scaled_markdown').setup({
+	mods = {
+		heading = { fg = { '#ffffff' } },
+	}
+})
+
+require 'nt-cpp-tools'.setup({
+	preview = {
+		accept = '<leader>ac'
+	}
+})

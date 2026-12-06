@@ -91,6 +91,9 @@ vim.lsp.config('lua_ls', {
 				library = { vim.env.VIMRUNTIME },
 			},
 			telemetry = { enable = false },
+			hint = {
+				arrayIndex = "Disable"
+			}
 		},
 	},
 })

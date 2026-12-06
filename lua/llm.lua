@@ -2,6 +2,12 @@ require("codecompanion").setup({
   strategies = {
     chat = {
       adapter = "ollama",
+      tools = {
+        opts = {
+          auto_submit_errors = true,
+          auto_submit_success = true,
+        },
+      },
     },
     inline = {
       adapter = "ollama",
