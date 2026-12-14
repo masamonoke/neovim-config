@@ -21,7 +21,6 @@ require("lazy").setup({
   { "itchyny/vim-gitbranch" },
   { "ellisonleao/gruvbox.nvim" },
   { "xiyaowong/transparent.nvim" },
-  { "nvim-zh/colorful-winsep.nvim" },
   { "lukas-reineke/virt-column.nvim" },
   { "yamatsum/nvim-cursorline" },
   { "sphamba/smear-cursor.nvim" },
@@ -44,7 +43,19 @@ require("lazy").setup({
     branch = "main",
     build = ":TSUpdate",
   },
-  { "nvim-treesitter/nvim-treesitter-context" },
+  {
+    "Bekaboo/dropbar.nvim",
+    dependencies = {
+      "nvim-telescope/telescope-fzf-native.nvim",
+      build = "make"
+    },
+    config = function()
+      local dropbar_api = require('dropbar.api')
+      vim.keymap.set('n', '<Leader>;', dropbar_api.pick, { desc = 'Pick symbols in winbar' })
+      vim.keymap.set('n', '[;', dropbar_api.goto_context_start, { desc = 'Go to start of current context' })
+      vim.keymap.set('n', '];', dropbar_api.select_next_context, { desc = 'Select next context' })
+    end
+  },
   { "HiPhish/rainbow-delimiters.nvim" },
   { "m-demare/hlargs.nvim" },
   { "echasnovski/mini.indentscope" },
@@ -60,7 +71,6 @@ require("lazy").setup({
   { "kylechui/nvim-surround" },
   { "numtostr/comment.nvim" },
   { "folke/todo-comments.nvim" },
-  { "mg979/vim-visual-multi", branch = "master" },
   { "nemanjamalesija/smart-paste.nvim" },
   { "chrisgrieser/nvim-recorder" },
   { "NMAC427/guess-indent.nvim" },

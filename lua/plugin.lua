@@ -215,8 +215,6 @@ require('nvim-cursorline').setup {
 	disable_filetypes = { "pdf" },
 }
 
-require('colorful-winsep').setup()
-
 -- INFO: this treesitter setup not compatible with nvim version < 0.12
 local treesitter = require("nvim-treesitter")
 treesitter.setup({

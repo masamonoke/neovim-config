@@ -77,6 +77,7 @@ Do not invent findings.
             end
 
             return [[
+@{read_file} @{get_changed_files} @{get_diagnostics} @{grep_search}
 Act as a careful senior code reviewer.
 
 Review the Git diff below for actionable defects introduced by
