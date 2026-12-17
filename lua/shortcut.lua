@@ -1,5 +1,3 @@
--- TODO: get map and simplify
-
 local map = vim.keymap
 
 map.set("n", "<F6>", ":Telescope file_browser path=%:p:h select_buffer=true<CR>", { noremap = false })
@@ -92,8 +90,8 @@ local function toggle_lsp(name)
     vim.notify(name .. " LSP enabled", vim.log.levels.INFO)
   end
 end
-vim.keymap.set("n", "<leader>sp", function()
+map.set("n", "<leader>sp", function()
   toggle_lsp("spellwand")
 end, { desc = "Toggle Spellwand LSP" })
 
-vim.keymap.set({ "n", "v" }, "<leader>ca", vim.lsp.buf.code_action, { desc = "LSP Code Action" })
+map.set({ "n", "v" }, "<leader>ca", vim.lsp.buf.code_action, { desc = "LSP Code Action" })
